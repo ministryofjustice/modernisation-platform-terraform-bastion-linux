@@ -106,7 +106,7 @@ resource "random_string" "random6" {
   special = false
 }
 
-#tfsec:ignore:avd-aws-0132 - The bucket policy is attached to the bucket
+
 module "s3-bucket" {
   #checkov:skip=CKV2_AWS_64: "Ensure KMS key Policy is defined - not needed here"
   source = "github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket?ref=355197b5695fcce014ad838c7b586b95f9eb4988" # v10.2.0
@@ -267,7 +267,6 @@ resource "aws_iam_role" "bastion_role" {
 }
 
 #wildcards permissible for access to log bucket objects
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "bastion_policy_document" {
 
   statement {
@@ -328,7 +327,6 @@ resource "aws_iam_role_policy_attachment" "bastion_managed" {
 }
 
 #wildcards permissible read access to specific buckets
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "bastion_ssm_s3_policy_document" {
 
   statement {
